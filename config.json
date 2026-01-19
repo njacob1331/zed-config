@@ -1,0 +1,63 @@
+{
+  // theme
+  "theme": {
+    "mode": "dark",
+    "light": "Ayu Dark",
+    "dark": "Ayu Dark",
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)",
+  },
+
+  // toolbars
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false,
+  },
+
+  // tabs
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+  },
+  "tabs": {
+    "file_icons": true,
+  },
+
+  // font
+  "ui_font_size": 16,
+  "buffer_font_size": 14,
+  "buffer_font_weight": 300,
+  "current_line_highlight": "none",
+
+  // general
+  "disable_ai": true,
+  "inlay_hints": {
+    "enabled": true,
+  },
+
+  // terminal
+  "terminal": {
+    "copy_on_select": true,
+  },
+
+  //git
+  "git": {
+    "inline_blame": {
+      "enabled": false,
+    },
+  },
+
+  // lang server
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": {
+          "command": "clippy",
+        },
+      },
+    },
+  },
+}
