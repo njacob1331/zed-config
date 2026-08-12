@@ -1,0 +1,47 @@
+use anyhow::Result;
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
+
+trait AgentSpec {
+    type Response: DeserializeOwned;
+    type RequiredContext: Serialize;
+
+    fn sys_prompt() -> &'static str;
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Data {
+    inner: Vec<u8>,
+}
+
+struct GenerateData;
+
+impl AgentSpec for GenerateData {
+    type Response = Data;
+    type RequiredContext = String;
+
+    fn sys_prompt() -> &'static str {
+        "you're a helpful agent"
+    }
+}
+
+struct RawAgent;
+
+struct AgentResponse {
+    inner: Box<str>,
+}
+
+impl RawAgent {
+    fn generate_spec<T: AgentSpec>(context: &T::RequiredContext) -> Result<AgentResponse> {
+        let res = String::from("agent response");
+        let _parsed = sonic_rs::from_str::<T::Response>(&res)?;
+
+        Ok(AgentResponse {
+            inner: Box::from(res),
+        })
+    }
+}
+
+#[tokio::main]
+async fn main() {
+    let generated = RawAgent::generate_spec::<GenerateData>(&"context".into());
+}
